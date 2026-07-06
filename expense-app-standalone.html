@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>My Expenses</title>
+
+<!-- iOS "Add to Home Screen" behavior -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="My Expenses" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<link rel="icon" href="data:image/png;base64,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" />
+
+<!-- Android / general PWA hint -->
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#2234A8" />
+
+<style>
+  html, body { margin: 0; padding: 0; background: #F5F9FE; }
+  #root { min-height: 100vh; }
+</style>
+
+<!-- React + Babel (no build step needed) -->
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<!-- SheetJS for Excel export -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo } = React;
+
+// ---------- localStorage-backed storage shim (same shape as window.storage) ----------
+window.storage = {
+  get: async (key, shared) => {
+    try {
+      const v = localStorage.getItem(key);
+      return v !== null ? { key, value: v, shared: !!shared } : null;
+    } catch (e) {
+      throw e;
+    }
+  },
+  set: async (key, value, shared) => {
+    localStorage.setItem(key, value);
+    return { key, value, shared: !!shared };
+  },
+  delete: async (key, shared) => {
+    localStorage.removeItem(key);
+    return { key, deleted: true, shared: !!shared };
+  },
+  list: async (prefix, shared) => {
+    const keys = Object.keys(localStorage).filter((k) => !prefix || k.startsWith(prefix));
+    return { keys, prefix, shared: !!shared };
+  },
+};
+
+// ---------- Simple emoji-based icon shims (drop-in replacements for lucide-react) ----------
+const IconBase = ({ children, size = 14, style = {} }) =>
+  <span style={{ fontSize: size, lineHeight: 1, display: "inline-block", ...style }}>{children}</span>;
+const Plus = (props) => <IconBase {...props}>➕</IconBase>;
+const Search = (props) => <IconBase {...props}>🔍</IconBase>;
+const Trash2 = (props) => <IconBase {...props}>🗑️</IconBase>;
+const TrendingUp = (props) => <IconBase {...props}>📈</IconBase>;
+const Receipt = (props) => <IconBase {...props}>🧾</IconBase>;
+const X = (props) => <IconBase {...props}>✖️</IconBase>;
+const Pencil = (props) => <IconBase {...props}>✏️</IconBase>;
+const Check = (props) => <IconBase {...props}>✅</IconBase>;
+const Gift = (props) => <IconBase {...props}>🎁</IconBase>;
+const HandCoins = (props) => <IconBase {...props}>🤝</IconBase>;
+const Repeat = (props) => <IconBase {...props}>🔁</IconBase>;
+const Wallet = (props) => <IconBase {...props}>👛</IconBase>;
+const PartyPopper = (props) => <IconBase {...props}>🎉</IconBase>;
+const Calendar = (props) => <IconBase {...props}>📅</IconBase>;
+const Banknote = (props) => <IconBase {...props}>💵</IconBase>;
+const ChevronDown = (props) => <IconBase {...props}>▾</IconBase>;
+const ChevronUp = (props) => <IconBase {...props}>▴</IconBase>;
+const Home = (props) => <IconBase {...props}>🏠</IconBase>;
+const FileSpreadsheet = (props) => <IconBase {...props}>📊</IconBase>;
+
+
+const DEFAULT_CATEGORIES = [
+  { id: "food", label: "Food & Drink" },
+  { id: "transport", label: "Transport" },
+  { id: "housing", label: "Housing" },
+  { id: "shopping", label: "Shopping" },
+  { id: "health", label: "Health" },
+  { id: "fun", label: "Fun" },
+  { id: "other", label: "Other" },
+];
+
+const DEFAULT_OCCASION_CATEGORIES = [
+  { id: "venue", label: "Venue" },
+  { id: "catering", label: "Catering" },
+  { id: "decor", label: "Decoration" },
+  { id: "photography", label: "Photography" },
+  { id: "invitations", label: "Invitations" },
+  { id: "attire", label: "Attire" },
+  { id: "occ_transport", label: "Transport" },
+  { id: "occ_other", label: "Other" },
+];
+
+const CURRENCIES = [
+  { code: "INR", symbol: "₹", label: "Indian Rupee" },
+  { code: "USD", symbol: "$", label: "US Dollar" },
+  { code: "EUR", symbol: "€", label: "Euro" },
+  { code: "GBP", symbol: "£", label: "British Pound" },
+  { code: "JPY", symbol: "¥", label: "Japanese Yen" },
+  { code: "AUD", symbol: "A$", label: "Australian Dollar" },
+  { code: "CAD", symbol: "C$", label: "Canadian Dollar" },
+  { code: "CNY", symbol: "¥", label: "Chinese Yuan" },
+  { code: "CHF", symbol: "Fr", label: "Swiss Franc" },
+  { code: "BRL", symbol: "R$", label: "Brazilian Real" },
+];
+
+// Palette from the supplied dark-to-light blue gradient
+const C = {
+  darkest: "#00008C",
+  band: "#2234A8",
+  mid: "#4467C4",
+  light: "#659BDF",
+  lightest: "#87CEFB",
+  page: "#F5F9FE",
+  card: "#FFFFFF",
+  border: "#D6E6FA",
+  borderSoft: "#E7F1FC",
+  textMuted: "#5A6B92",
+  danger: "#C0392B",
+  success: "#1B7A4A",
+};
+
+function formatMoney(n) {
+  return (n || 0).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+function todayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function ymOf(dateStr) {
+  return dateStr.slice(0, 7);
+}
+
+function daysInMonth(year, month1to12) {
+  return new Date(year, month1to12, 0).getDate();
+}
+
+function monthLabel(ym) {
+  const [y, m] = ym.split("-").map(Number);
+  return new Date(y, m - 1, 1).toLocaleDateString(undefined, {
+    month: "short",
+    year: "2-digit",
+  });
+}
+
+function lastNMonths(n) {
+  const out = [];
+  const now = new Date();
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    out.push(ym);
+  }
+  return out;
+}
+
+function newId(prefix) {
+  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function ExpenseLedger() {
+  const [expenses, setExpenses] = useState([]);
+  const [income, setIncome] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState("");
+
+  // add-expense form
+  const [amount, setAmount] = useState("");
+  const [category, setCategory] = useState("food");
+  const [note, setNote] = useState("");
+  const [date, setDate] = useState(todayStr());
+  const [repeatMonthly, setRepeatMonthly] = useState(false);
+
+  const [query, setQuery] = useState("");
+  const [filterCat, setFilterCat] = useState("all");
+  const [view, setView] = useState("ledger"); // ledger | received | occasions | analyse
+  const [homeScope, setHomeScope] = useState("ledger"); // ledger | occasions
+  const [analyseScope, setAnalyseScope] = useState("ledger"); // ledger | occasions
+
+  const [currency, setCurrency] = useState("INR");
+  const [customCategories, setCustomCategories] = useState([]);
+  const [addingCategory, setAddingCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [budgets, setBudgets] = useState({});
+  const [recurringTemplates, setRecurringTemplates] = useState([]);
+  const [showRecurringPanel, setShowRecurringPanel] = useState(false);
+
+  const [showBackup, setShowBackup] = useState(false);
+  const [backupText, setBackupText] = useState("");
+  const [backupCopied, setBackupCopied] = useState(false);
+  const [importText, setImportText] = useState("");
+
+  const [editingId, setEditingId] = useState(null);
+  const [editDraft, setEditDraft] = useState(null);
+
+  // received (gifts/loans) form
+  const [recAmount, setRecAmount] = useState("");
+  const [recFrom, setRecFrom] = useState("");
+  const [recDate, setRecDate] = useState(todayStr());
+  const [recType, setRecType] = useState("gift"); // gift | loan
+  const [repayDrafts, setRepayDrafts] = useState({}); // id -> string amount
+
+  // ---------- Occasions ----------
+  const [occasions, setOccasions] = useState([]);
+  const [occCustomCategories, setOccCustomCategories] = useState([]);
+  const [occName, setOccName] = useState("");
+  const [occEventDate, setOccEventDate] = useState("");
+  const [openOccasionForm, setOpenOccasionForm] = useState({}); // occId -> bool
+  const [entryType, setEntryType] = useState({}); // occId -> 'expense'|'gift'|'loan'|'own'
+  const [entryDraft, setEntryDraft] = useState({}); // occId -> {amount, category, note, date, from, paid}
+  const [expandedMetric, setExpandedMetric] = useState({}); // occId -> metric key
+  const [occAddingCategory, setOccAddingCategory] = useState({}); // occId -> bool
+  const [occNewCategoryName, setOccNewCategoryName] = useState({}); // occId -> string
+  const [occRepayDrafts, setOccRepayDrafts] = useState({}); // loanId -> amount string
+
+  const categories = useMemo(
+    () => [...DEFAULT_CATEGORIES, ...customCategories],
+    [customCategories]
+  );
+  const catLabel = (id) => categories.find((c) => c.id === id)?.label ?? "Other";
+  const currencySymbol = CURRENCIES.find((c) => c.code === currency)?.symbol ?? "₹";
+
+  const occCategories = useMemo(
+    () => [...DEFAULT_OCCASION_CATEGORIES, ...occCustomCategories],
+    [occCustomCategories]
+  );
+  const occCatLabel = (id) => occCategories.find((c) => c.id === id)?.label ?? "Other";
+
+  const getDraft = (occId) =>
+    entryDraft[occId] || {
+      amount: "",
+      category: occCategories[0].id,
+      note: "",
+      date: todayStr(),
+      from: "",
+      paid: true,
+    };
+
+  const setDraft = (occId, patch) => {
+    setEntryDraft({ ...entryDraft, [occId]: { ...getDraft(occId), ...patch } });
+  };
+
+  // ---------- Load ----------
+  useEffect(() => {
+    (async () => {
+      if (typeof window.storage === "undefined") {
+        setError(
+          "Storage isn't available in this environment (window.storage is undefined). Entries will only last for this session."
+        );
+        setLoaded(true);
+        return;
+      }
+      let loadedExpenses = [];
+      let loadedSettings = null;
+      try {
+        const res = await window.storage.get("expenses", false);
+        if (res && res.value) loadedExpenses = JSON.parse(res.value);
+      } catch (e) {}
+      try {
+        const res = await window.storage.get("settings", false);
+        if (res && res.value) loadedSettings = JSON.parse(res.value);
+      } catch (e) {}
+      try {
+        const res = await window.storage.get("income", false);
+        if (res && res.value) setIncome(JSON.parse(res.value));
+      } catch (e) {}
+      try {
+        const res = await window.storage.get("occasions", false);
+        if (res && res.value) setOccasions(JSON.parse(res.value));
+      } catch (e) {}
+
+      let templates = [];
+      if (loadedSettings) {
+        if (loadedSettings.currency) setCurrency(loadedSettings.currency);
+        if (Array.isArray(loadedSettings.customCategories))
+          setCustomCategories(loadedSettings.customCategories);
+        if (Array.isArray(loadedSettings.occCustomCategories))
+          setOccCustomCategories(loadedSettings.occCustomCategories);
+        if (loadedSettings.budgets) setBudgets(loadedSettings.budgets);
+        if (Array.isArray(loadedSettings.recurringTemplates))
+          templates = loadedSettings.recurringTemplates;
+        setRecurringTemplates(templates);
+      }
+
+      const ym = todayStr().slice(0, 7);
+      const [y, m] = ym.split("-").map(Number);
+      let next = [...loadedExpenses];
+      let changed = false;
+      for (const t of templates) {
+        const already = next.some(
+          (e) => e.recurringTemplateId === t.id && ymOf(e.date) === ym
+        );
+        if (!already) {
+          const day = Math.min(t.day, daysInMonth(y, m));
+          const entryDate = `${ym}-${String(day).padStart(2, "0")}`;
+          next.unshift({
+            id: newId("exp"),
+            amount: t.amount,
+            category: t.category,
+            note: t.note,
+            date: entryDate,
+            recurringTemplateId: t.id,
+          });
+          changed = true;
+        }
+      }
+      setExpenses(next);
+      setLoaded(true);
+      if (changed) {
+        try {
+          await window.storage.set("expenses", JSON.stringify(next), false);
+        } catch (e) {}
+      }
+    })();
+  }, []);
+
+  // ---------- Persist helpers ----------
+  const persist = async (next) => {
+    setExpenses(next);
+    try {
+      const ok = await window.storage.set("expenses", JSON.stringify(next), false);
+      if (!ok) setError("Storage returned no result when saving your entry.");
+      else setError("");
+    } catch (e) {
+      setError(`Storage error: ${e && e.message ? e.message : String(e)}`);
+    }
+  };
+
+  const persistIncome = async (next) => {
+    setIncome(next);
+    try {
+      const ok = await window.storage.set("income", JSON.stringify(next), false);
+      if (!ok) setError("Storage returned no result when saving.");
+      else setError("");
+    } catch (e) {
+      setError(`Storage error: ${e && e.message ? e.message : String(e)}`);
+    }
+  };
+
+  const persistOccasions = async (next) => {
+    setOccasions(next);
+    try {
+      const ok = await window.storage.set("occasions", JSON.stringify(next), false);
+      if (!ok) setError("Storage returned no result when saving.");
+      else setError("");
+    } catch (e) {
+      setError(`Storage error: ${e && e.message ? e.message : String(e)}`);
+    }
+  };
+
+  const persistSettings = async (patch) => {
+    const payload = {
+      currency: patch.currency ?? currency,
+      customCategories: patch.customCategories ?? customCategories,
+      occCustomCategories: patch.occCustomCategories ?? occCustomCategories,
+      budgets: patch.budgets ?? budgets,
+      recurringTemplates: patch.recurringTemplates ?? recurringTemplates,
+    };
+    try {
+      const ok = await window.storage.set("settings", JSON.stringify(payload), false);
+      if (!ok) setError("Storage returned no result when saving settings.");
+      else setError("");
+    } catch (e) {
+      setError(`Storage error: ${e && e.message ? e.message : String(e)}`);
+    }
+  };
+
+  const changeCurrency = (code) => {
+    setCurrency(code);
+    persistSettings({ currency: code });
+  };
+
+  const addCategory = () => {
+    const name = newCategoryName.trim();
+    if (!name) return;
+    const id = `custom_${name.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_${Date.now()
+      .toString(36)
+      .slice(-4)}`;
+    const next = [...customCategories, { id, label: name }];
+    setCustomCategories(next);
+    persistSettings({ customCategories: next });
+    setCategory(id);
+    setNewCategoryName("");
+    setAddingCategory(false);
+  };
+
+  const setBudgetFor = (catId, value) => {
+    const num = parseFloat(value);
+    const next = { ...budgets };
+    if (!value || isNaN(num) || num <= 0) delete next[catId];
+    else next[catId] = num;
+    setBudgets(next);
+    persistSettings({ budgets: next });
+  };
+
+  const removeRecurringTemplate = (id) => {
+    const next = recurringTemplates.filter((t) => t.id !== id);
+    setRecurringTemplates(next);
+    persistSettings({ recurringTemplates: next });
+  };
+
+  // ---------- Expenses CRUD ----------
+  const addExpense = (e) => {
+    e.preventDefault();
+    const val = parseFloat(amount);
+    if (!val || val <= 0) {
+      setError("Enter an amount greater than 0 before logging an expense.");
+      return;
+    }
+    setError("");
+    const id = newId("exp");
+    let recurringTemplateId = undefined;
+    let nextTemplates = recurringTemplates;
+    if (repeatMonthly) {
+      const day = Number(date.slice(8, 10));
+      const templateId = newId("rec");
+      recurringTemplateId = templateId;
+      nextTemplates = [
+        ...recurringTemplates,
+        { id: templateId, amount: val, category, note: note.trim(), day },
+      ];
+      setRecurringTemplates(nextTemplates);
+      persistSettings({ recurringTemplates: nextTemplates });
+    }
+    const entry = {
+      id,
+      amount: val,
+      category,
+      note: note.trim(),
+      date,
+      ...(recurringTemplateId ? { recurringTemplateId } : {}),
+    };
+    persist([entry, ...expenses]);
+    setAmount("");
+    setNote("");
+    setRepeatMonthly(false);
+  };
+
+  const removeExpense = (id) => persist(expenses.filter((x) => x.id !== id));
+
+  const startEdit = (x) => {
+    setEditingId(x.id);
+    setEditDraft({ ...x, amount: String(x.amount) });
+  };
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditDraft(null);
+  };
+  const saveEdit = () => {
+    const val = parseFloat(editDraft.amount);
+    if (!val || val <= 0) {
+      setError("Enter an amount greater than 0.");
+      return;
+    }
+    persist(
+      expenses.map((x) =>
+        x.id === editingId
+          ? { ...x, amount: val, category: editDraft.category, note: editDraft.note.trim(), date: editDraft.date }
+          : x
+      )
+    );
+    setEditingId(null);
+    setEditDraft(null);
+    setError("");
+  };
+
+  // ---------- Income (gifts / loans) CRUD ----------
+  const addIncome = (e) => {
+    e.preventDefault();
+    const val = parseFloat(recAmount);
+    if (!val || val <= 0) {
+      setError("Enter an amount greater than 0 for the received money.");
+      return;
+    }
+    setError("");
+    const entry = {
+      id: newId("inc"),
+      amount: val,
+      from: recFrom.trim(),
+      date: recDate,
+      type: recType,
+      repaid: 0,
+    };
+    persistIncome([entry, ...income]);
+    setRecAmount("");
+    setRecFrom("");
+  };
+  const removeIncome = (id) => persistIncome(income.filter((x) => x.id !== id));
+  const addRepayment = (id) => {
+    const val = parseFloat(repayDrafts[id]);
+    if (!val || val <= 0) return;
+    persistIncome(
+      income.map((x) => (x.id === id ? { ...x, repaid: Math.min(x.amount, (x.repaid || 0) + val) } : x))
+    );
+    setRepayDrafts({ ...repayDrafts, [id]: "" });
+  };
+
+  // ---------- Occasions CRUD ----------
+  const addOccasion = (e) => {
+    e.preventDefault();
+    const name = occName.trim();
+    if (!name) {
+      setError("Give the occasion a name (e.g. Priya's Wedding).");
+      return;
+    }
+    setError("");
+    const entry = {
+      id: newId("occ"),
+      name,
+      eventDate: occEventDate || "",
+      expenses: [],
+      gifts: [],
+      loans: [],
+      ownContributions: [],
+    };
+    persistOccasions([entry, ...occasions]);
+    setOccName("");
+    setOccEventDate("");
+  };
+
+  const removeOccasion = (id) => persistOccasions(occasions.filter((o) => o.id !== id));
+
+  const updateOccasion = (occId, updater) => {
+    const next = occasions.map((o) => (o.id === occId ? updater(o) : o));
+    persistOccasions(next);
+  };
+
+  const addOccCategory = (occId) => {
+    const name = (occNewCategoryName[occId] || "").trim();
+    if (!name) return;
+    const id = `occcustom_${name.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_${Date.now()
+      .toString(36)
+      .slice(-4)}`;
+    const next = [...occCustomCategories, { id, label: name }];
+    setOccCustomCategories(next);
+    persistSettings({ occCustomCategories: next });
+    setDraft(occId, { category: id });
+    setOccNewCategoryName({ ...occNewCategoryName, [occId]: "" });
+    setOccAddingCategory({ ...occAddingCategory, [occId]: false });
+  };
+
+  const submitOccasionEntry = (occId, type) => {
+    const draft = getDraft(occId);
+    const val = parseFloat(draft.amount);
+    if (!val || val <= 0) {
+      setError("Enter an amount greater than 0.");
+      return;
+    }
+    setError("");
+    if (type === "expense") {
+      const entry = {
+        id: newId("oexp"),
+        amount: val,
+        category: draft.category,
+        note: draft.note.trim(),
+        date: draft.date,
+        paid: !!draft.paid,
+      };
+      updateOccasion(occId, (o) => ({ ...o, expenses: [entry, ...o.expenses] }));
+    } else if (type === "gift") {
+      const entry = { id: newId("ogift"), amount: val, from: draft.from.trim(), date: draft.date };
+      updateOccasion(occId, (o) => ({ ...o, gifts: [entry, ...o.gifts] }));
+    } else if (type === "loan") {
+      const entry = {
+        id: newId("oloan"),
+        amount: val,
+        from: draft.from.trim(),
+        date: draft.date,
+        repayments: [],
+      };
+      updateOccasion(occId, (o) => ({ ...o, loans: [entry, ...o.loans] }));
+    } else if (type === "own") {
+      const entry = { id: newId("oown"), amount: val, note: draft.note.trim(), date: draft.date };
+      updateOccasion(occId, (o) => ({ ...o, ownContributions: [entry, ...o.ownContributions] }));
+    }
+    setEntryDraft({
+      ...entryDraft,
+      [occId]: { amount: "", category: draft.category, note: "", date: todayStr(), from: "", paid: true },
+    });
+  };
+
+  const toggleExpensePaid = (occId, expenseId) => {
+    updateOccasion(occId, (o) => ({
+      ...o,
+      expenses: o.expenses.map((e) => (e.id === expenseId ? { ...e, paid: !e.paid } : e)),
+    }));
+  };
+
+  const removeOccExpense = (occId, id) =>
+    updateOccasion(occId, (o) => ({ ...o, expenses: o.expenses.filter((e) => e.id !== id) }));
+  const removeOccGift = (occId, id) =>
+    updateOccasion(occId, (o) => ({ ...o, gifts: o.gifts.filter((g) => g.id !== id) }));
+  const removeOccLoan = (occId, id) =>
+    updateOccasion(occId, (o) => ({ ...o, loans: o.loans.filter((l) => l.id !== id) }));
+  const removeOccContribution = (occId, id) =>
+    updateOccasion(occId, (o) => ({
+      ...o,
+      ownContributions: o.ownContributions.filter((c) => c.id !== id),
+    }));
+
+  const addOccLoanRepayment = (occId, loanId) => {
+    const val = parseFloat(occRepayDrafts[loanId]);
+    if (!val || val <= 0) return;
+    updateOccasion(occId, (o) => ({
+      ...o,
+      loans: o.loans.map((l) =>
+        l.id === loanId
+          ? { ...l, repayments: [...l.repayments, { id: newId("orepay"), amount: val, date: todayStr() }] }
+          : l
+      ),
+    }));
+    setOccRepayDrafts({ ...occRepayDrafts, [loanId]: "" });
+  };
+
+  const occasionTotals = (o) => {
+    const totalSpent = o.expenses.reduce((s, e) => s + e.amount, 0);
+    const pendingToPay = o.expenses.filter((e) => !e.paid).reduce((s, e) => s + e.amount, 0);
+    const giftsTotal = o.gifts.reduce((s, g) => s + g.amount, 0);
+    const loansTotal = o.loans.reduce((s, l) => s + l.amount, 0);
+    const loanRepaidTotal = o.loans.reduce(
+      (s, l) => s + l.repayments.reduce((rs, r) => rs + r.amount, 0),
+      0
+    );
+    const pendingLoan = Math.max(0, loansTotal - loanRepaidTotal);
+    const ownPutIn = o.ownContributions.reduce((s, c) => s + c.amount, 0);
+    const handPortion = Math.max(0, totalSpent - giftsTotal - loansTotal);
+    const handPortionRemaining = Math.max(0, handPortion - ownPutIn);
+    return {
+      totalSpent,
+      pendingToPay,
+      giftsTotal,
+      loansTotal,
+      loanRepaidTotal,
+      pendingLoan,
+      ownPutIn,
+      handPortion,
+      handPortionRemaining,
+    };
+  };
+
+  const occasionCategoryBreakdown = (o) => {
+    const map = {};
+    for (const e of o.expenses) map[e.category] = (map[e.category] || 0) + e.amount;
+    const max = Math.max(1, ...Object.values(map), 1);
+    return Object.entries(map)
+      .map(([catId, amt]) => ({ catId, label: occCatLabel(catId), amount: amt, pct: amt / max }))
+      .sort((a, b) => b.amount - a.amount);
+  };
+
+  // ---------- Excel export ----------
+  const exportExcel = () => {
+    try {
+      const wb = XLSX.utils.book_new();
+
+      const expenseRows = expenses
+        .slice()
+        .sort((a, b) => (a.date < b.date ? -1 : 1))
+        .map((x) => ({
+          Date: x.date,
+          Category: catLabel(x.category),
+          Note: x.note || "",
+          Amount: x.amount,
+          Recurring: x.recurringTemplateId ? "Yes" : "",
+        }));
+      XLSX.utils.book_append_sheet(
+        wb,
+        XLSX.utils.json_to_sheet(expenseRows.length ? expenseRows : [{ Date: "", Category: "", Note: "", Amount: "" }]),
+        "Ledger"
+      );
+
+      const receivedRows = income
+        .slice()
+        .sort((a, b) => (a.date < b.date ? -1 : 1))
+        .map((x) => ({
+          Date: x.date,
+          Type: x.type === "loan" ? "Loan" : "Gift",
+          From: x.from || "",
+          Amount: x.amount,
+          Repaid: x.type === "loan" ? x.repaid || 0 : "",
+          Remaining: x.type === "loan" ? Math.max(0, x.amount - (x.repaid || 0)) : "",
+        }));
+      XLSX.utils.book_append_sheet(
+        wb,
+        XLSX.utils.json_to_sheet(
+          receivedRows.length ? receivedRows : [{ Date: "", Type: "", From: "", Amount: "" }]
+        ),
+        "Received"
+      );
+
+      const occSummaryRows = occasions.map((o) => {
+        const t = occasionTotals(o);
+        return {
+          Occasion: o.name,
+          "Event Date": o.eventDate || "",
+          "Total Spent": t.totalSpent,
+          "Pending To Pay": t.pendingToPay,
+          "Gifts Received": t.giftsTotal,
+          "Loans Taken": t.loansTotal,
+          "Pending Loan": t.pendingLoan,
+          "My Money Put In": t.ownPutIn,
+          "Hand Portion Needed": t.handPortionRemaining,
+        };
+      });
+      XLSX.utils.book_append_sheet(
+        wb,
+        XLSX.utils.json_to_sheet(
+          occSummaryRows.length
+            ? occSummaryRows
+            : [{ Occasion: "", "Event Date": "", "Total Spent": "" }]
+        ),
+        "Occasions Summary"
+      );
+
+      const occEntryRows = [];
+      for (const o of occasions) {
+        for (const e of o.expenses) {
+          occEntryRows.push({
+            Occasion: o.name,
+            Type: "Expense",
+            Date: e.date,
+            Category: occCatLabel(e.category),
+            "From / Note": e.note || "",
+            Amount: e.amount,
+            Status: e.paid ? "Paid" : "Pending",
+          });
+        }
+        for (const g of o.gifts) {
+          occEntryRows.push({
+            Occasion: o.name,
+            Type: "Gift",
+            Date: g.date,
+            Category: "",
+            "From / Note": g.from || "",
+            Amount: g.amount,
+            Status: "",
+          });
+        }
+        for (const l of o.loans) {
+          const repaid = l.repayments.reduce((s, r) => s + r.amount, 0);
+          occEntryRows.push({
+            Occasion: o.name,
+            Type: "Loan",
+            Date: l.date,
+            Category: "",
+            "From / Note": l.from || "",
+            Amount: l.amount,
+            Status: repaid >= l.amount ? "Repaid" : `${currencySymbol}${formatMoney(l.amount - repaid)} remaining`,
+          });
+        }
+        for (const c of o.ownContributions) {
+          occEntryRows.push({
+            Occasion: o.name,
+            Type: "My Money",
+            Date: c.date,
+            Category: "",
+            "From / Note": c.note || "",
+            Amount: c.amount,
+            Status: "",
+          });
+        }
+      }
+      XLSX.utils.book_append_sheet(
+        wb,
+        XLSX.utils.json_to_sheet(
+          occEntryRows.length
+            ? occEntryRows
+            : [{ Occasion: "", Type: "", Date: "", Category: "", "From / Note": "", Amount: "", Status: "" }]
+        ),
+        "Occasion Entries"
+      );
+
+      XLSX.writeFile(wb, `expense-data-${todayStr()}.xlsx`);
+      setError("");
+    } catch (e) {
+      setError(`Couldn't build the Excel file: ${e && e.message ? e.message : String(e)}`);
+    }
+  };
+
+  // ---------- Backup ----------
+  const buildBackup = () =>
+    JSON.stringify(
+      {
+        expenses,
+        income,
+        occasions,
+        currency,
+        customCategories,
+        occCustomCategories,
+        budgets,
+        recurringTemplates,
+      },
+      null,
+      2
+    );
+
+  const openBackup = () => {
+    setBackupText(buildBackup());
+    setImportText("");
+    setBackupCopied(false);
+    setShowBackup(true);
+  };
+
+  const copyBackup = async () => {
+    try {
+      await navigator.clipboard.writeText(backupText);
+      setBackupCopied(true);
+    } catch (e) {
+      setBackupCopied(false);
+      setError("Couldn't copy automatically — select and copy the text manually.");
+    }
+  };
+
+  const restoreBackup = () => {
+    try {
+      const parsed = JSON.parse(importText);
+      if (!Array.isArray(parsed.expenses)) throw new Error("Missing expenses list");
+      setExpenses(parsed.expenses);
+      persist(parsed.expenses);
+      if (Array.isArray(parsed.income)) {
+        setIncome(parsed.income);
+        persistIncome(parsed.income);
+      }
+      if (Array.isArray(parsed.occasions)) {
+        setOccasions(parsed.occasions);
+        persistOccasions(parsed.occasions);
+      }
+      const nextCategories = Array.isArray(parsed.customCategories) ? parsed.customCategories : [];
+      const nextOccCategories = Array.isArray(parsed.occCustomCategories) ? parsed.occCustomCategories : [];
+      const nextBudgets = parsed.budgets || {};
+      const nextTemplates = Array.isArray(parsed.recurringTemplates) ? parsed.recurringTemplates : [];
+      setCurrency(parsed.currency || currency);
+      setCustomCategories(nextCategories);
+      setOccCustomCategories(nextOccCategories);
+      setBudgets(nextBudgets);
+      setRecurringTemplates(nextTemplates);
+      persistSettings({
+        currency: parsed.currency || currency,
+        customCategories: nextCategories,
+        occCustomCategories: nextOccCategories,
+        budgets: nextBudgets,
+        recurringTemplates: nextTemplates,
+      });
+      setError("");
+      setShowBackup(false);
+    } catch (e) {
+      setError("That backup text couldn't be read. Make sure you pasted it exactly as copied.");
+    }
+  };
+
+  // ---------- Derived data (main ledger) ----------
+  const filtered = useMemo(() => {
+    return expenses
+      .filter((x) => (filterCat === "all" ? true : x.category === filterCat))
+      .filter((x) =>
+        query.trim()
+          ? (x.note || "").toLowerCase().includes(query.toLowerCase()) ||
+            catLabel(x.category).toLowerCase().includes(query.toLowerCase())
+          : true
+      )
+      .sort((a, b) => (a.date < b.date ? 1 : -1));
+  }, [expenses, query, filterCat, categories]);
+
+  const total = useMemo(() => expenses.reduce((s, x) => s + x.amount, 0), [expenses]);
+  const thisMonthTotal = useMemo(() => {
+    const ym = todayStr().slice(0, 7);
+    return expenses.filter((x) => ymOf(x.date) === ym).reduce((s, x) => s + x.amount, 0);
+  }, [expenses]);
+
+  const byCategory = useMemo(() => {
+    const map = {};
+    for (const c of categories) map[c.id] = 0;
+    for (const x of expenses) map[x.category] = (map[x.category] || 0) + x.amount;
+    const max = Math.max(1, ...Object.values(map));
+    return categories
+      .map((c) => ({ ...c, amount: map[c.id] || 0, pct: (map[c.id] || 0) / max }))
+      .filter((c) => c.amount > 0)
+      .sort((a, b) => b.amount - a.amount);
+  }, [expenses, categories]);
+
+  const monthlyTrend = useMemo(() => {
+    const months = lastNMonths(6);
+    const totals = months.map((ym) =>
+      expenses.filter((x) => ymOf(x.date) === ym).reduce((s, x) => s + x.amount, 0)
+    );
+    const max = Math.max(1, ...totals);
+    return months.map((ym, i) => ({ ym, label: monthLabel(ym), amount: totals[i], pct: totals[i] / max }));
+  }, [expenses]);
+
+  const budgetRows = useMemo(() => {
+    const ym = todayStr().slice(0, 7);
+    const spentByCategory = {};
+    for (const x of expenses) {
+      if (ymOf(x.date) === ym) spentByCategory[x.category] = (spentByCategory[x.category] || 0) + x.amount;
+    }
+    return Object.entries(budgets)
+      .map(([catId, limit]) => ({
+        catId,
+        label: catLabel(catId),
+        limit,
+        spent: spentByCategory[catId] || 0,
+        pct: Math.min(1, (spentByCategory[catId] || 0) / limit),
+        over: (spentByCategory[catId] || 0) > limit,
+      }))
+      .sort((a, b) => b.pct - a.pct);
+  }, [budgets, expenses, categories]);
+
+  const gifts = income.filter((x) => x.type === "gift");
+  const loans = income.filter((x) => x.type === "loan");
+  const totalGifts = gifts.reduce((s, x) => s + x.amount, 0);
+  const totalLoansOut = loans.reduce((s, x) => s + x.amount, 0);
+  const totalLoansOwed = loans.reduce((s, x) => s + Math.max(0, x.amount - (x.repaid || 0)), 0);
+
+  // ---------- Aggregates across all occasions ----------
+  const allOccExpenses = useMemo(
+    () => occasions.flatMap((o) => o.expenses.map((e) => ({ ...e, occasionName: o.name }))),
+    [occasions]
+  );
+
+  const occAggTotals = useMemo(() => {
+    return occasions.reduce(
+      (acc, o) => {
+        const t = occasionTotals(o);
+        acc.totalSpent += t.totalSpent;
+        acc.pendingToPay += t.pendingToPay;
+        acc.giftsTotal += t.giftsTotal;
+        acc.loansTotal += t.loansTotal;
+        acc.pendingLoan += t.pendingLoan;
+        acc.ownPutIn += t.ownPutIn;
+        acc.handPortionRemaining += t.handPortionRemaining;
+        return acc;
+      },
+      {
+        totalSpent: 0,
+        pendingToPay: 0,
+        giftsTotal: 0,
+        loansTotal: 0,
+        pendingLoan: 0,
+        ownPutIn: 0,
+        handPortionRemaining: 0,
+      }
+    );
+  }, [occasions]);
+
+  const occAggByCategory = useMemo(() => {
+    const map = {};
+    for (const e of allOccExpenses) map[e.category] = (map[e.category] || 0) + e.amount;
+    const max = Math.max(1, ...Object.values(map), 1);
+    return Object.entries(map)
+      .map(([catId, amt]) => ({ catId, label: occCatLabel(catId), amount: amt, pct: amt / max }))
+      .sort((a, b) => b.amount - a.amount);
+  }, [allOccExpenses, occCategories]);
+
+  const occAggByOccasion = useMemo(() => {
+    const rows = occasions.map((o) => ({
+      name: o.name,
+      amount: occasionTotals(o).totalSpent,
+    }));
+    const max = Math.max(1, ...rows.map((r) => r.amount), 1);
+    return rows.map((r) => ({ ...r, pct: r.amount / max })).sort((a, b) => b.amount - a.amount);
+  }, [occasions]);
+
+  const occAggMonthlyTrend = useMemo(() => {
+    const months = lastNMonths(6);
+    const totals = months.map((ym) =>
+      allOccExpenses.filter((x) => ymOf(x.date) === ym).reduce((s, x) => s + x.amount, 0)
+    );
+    const max = Math.max(1, ...totals);
+    return months.map((ym, i) => ({ ym, label: monthLabel(ym), amount: totals[i], pct: totals[i] / max }));
+  }, [allOccExpenses]);
+
+  return (
+    <div style={styles.page}>
+      <style>{fontImport}</style>
+
+      <div style={styles.receipt}>
+        <div style={styles.receiptInner}>
+          <div style={styles.receiptTopRow}>
+            <div style={styles.receiptEyebrow}>
+              {homeScope === "ledger" ? "LEDGER — RUNNING TOTAL" : "OCCASIONS — TOTAL SPENT"}
+            </div>
+            <select
+              style={styles.currencySelect}
+              value={currency}
+              onChange={(e) => changeCurrency(e.target.value)}
+              aria-label="Currency"
+            >
+              {CURRENCIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.code} {c.symbol}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div style={styles.receiptTotal}>
+            {currencySymbol}
+            {formatMoney(homeScope === "ledger" ? total : occAggTotals.totalSpent)}
+          </div>
+          <div style={styles.receiptSub}>
+            {homeScope === "ledger" ? (
+              <>
+                {currencySymbol}
+                {formatMoney(thisMonthTotal)} logged this month · {expenses.length} entr
+                {expenses.length === 1 ? "y" : "ies"}
+              </>
+            ) : (
+              <>
+                {occasions.length} occasion{occasions.length === 1 ? "" : "s"} · {currencySymbol}
+                {formatMoney(occAggTotals.pendingToPay)} pending to pay
+              </>
+            )}
+          </div>
+          <div style={styles.homeScopeToggle}>
+            <button
+              style={{
+                ...styles.homeScopePill,
+                ...(homeScope === "ledger" ? styles.homeScopePillActive : {}),
+              }}
+              onClick={() => setHomeScope("ledger")}
+            >
+              Ledger
+            </button>
+            <button
+              style={{
+                ...styles.homeScopePill,
+                ...(homeScope === "occasions" ? styles.homeScopePillActive : {}),
+              }}
+              onClick={() => setHomeScope("occasions")}
+            >
+              Occasions
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style={styles.body}>
+        <div style={styles.tabsRow}>
+          <button style={styles.homeBtn} onClick={() => setView("ledger")} aria-label="Home">
+            <Home size={16} />
+          </button>
+          <div style={styles.tabs}>
+            <button
+              style={{ ...styles.tab, ...(view === "ledger" ? styles.tabActive : {}) }}
+              onClick={() => setView("ledger")}
+            >
+              Ledger
+            </button>
+            <button
+              style={{ ...styles.tab, ...(view === "received" ? styles.tabActive : {}) }}
+              onClick={() => setView("received")}
+            >
+              Received
+            </button>
+            <button
+              style={{ ...styles.tab, ...(view === "occasions" ? styles.tabActive : {}) }}
+              onClick={() => setView("occasions")}
+            >
+              Occasions
+            </button>
+            <button
+              style={{ ...styles.tab, ...(view === "analyse" ? styles.tabActive : {}) }}
+              onClick={() => setView("analyse")}
+            >
+              Analyse
+            </button>
+          </div>
+        </div>
+        <div style={styles.utilityRow}>
+          <button style={styles.excelToggle} onClick={exportExcel}>
+            <FileSpreadsheet size={13} style={{ marginRight: 6 }} />
+            Download Excel
+          </button>
+          <button style={styles.backupToggle} onClick={openBackup}>
+            Backup
+          </button>
+        </div>
+
+        {showBackup && (
+          <div style={styles.backupPanel}>
+            <div style={styles.backupTitle}>Copy this to save your data</div>
+            <textarea
+              style={styles.backupTextarea}
+              readOnly
+              value={backupText}
+              onFocus={(e) => e.target.select()}
+            />
+            <button style={styles.backupCopyBtn} onClick={copyBackup}>
+              {backupCopied ? "Copied!" : "Copy backup"}
+            </button>
+            <div style={styles.backupDivider} />
+            <div style={styles.backupTitle}>Paste a backup to restore it</div>
+            <textarea
+              style={styles.backupTextarea}
+              placeholder="Paste backup text here"
+              value={importText}
+              onChange={(e) => setImportText(e.target.value)}
+            />
+            <div style={styles.backupBtnRow}>
+              <button style={styles.backupRestoreBtn} onClick={restoreBackup}>
+                Restore from text
+              </button>
+              <button style={styles.backupCloseBtn} onClick={() => setShowBackup(false)}>
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+
+        {error && <div style={styles.errorBanner}>{error}</div>}
+
+        {/* ---------------- LEDGER TAB ---------------- */}
+        {view === "ledger" && (
+          <>
+            <form onSubmit={addExpense} style={styles.form}>
+              <div style={styles.formRow}>
+                <span style={styles.currencyMark}>{currencySymbol}</span>
+                <input
+                  style={styles.amountInput}
+                  type="number"
+                  inputMode="decimal"
+                  step="0.01"
+                  min="0"
+                  placeholder="0.00"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                />
+              </div>
+              <div style={styles.formRow2}>
+                <select style={styles.select} value={category} onChange={(e) => setCategory(e.target.value)}>
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  style={styles.addCatBtn}
+                  onClick={() => setAddingCategory((v) => !v)}
+                >
+                  {addingCategory ? <X size={14} /> : <Plus size={14} />}
+                </button>
+                <input style={styles.dateInput} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+              </div>
+              {addingCategory && (
+                <div style={styles.addCatRow}>
+                  <input
+                    style={styles.addCatInput}
+                    type="text"
+                    placeholder="New category name"
+                    value={newCategoryName}
+                    onChange={(e) => setNewCategoryName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        addCategory();
+                      }
+                    }}
+                    autoFocus
+                  />
+                  <button type="button" style={styles.addCatConfirm} onClick={addCategory}>
+                    Add
+                  </button>
+                </div>
+              )}
+              <input
+                style={styles.noteInput}
+                type="text"
+                placeholder="Note (optional)"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+              />
+              <label style={styles.repeatRow}>
+                <input type="checkbox" checked={repeatMonthly} onChange={(e) => setRepeatMonthly(e.target.checked)} />
+                <Repeat size={13} style={{ marginLeft: 6, marginRight: 4 }} />
+                Repeat monthly on this date
+              </label>
+              <button type="submit" style={styles.addButton}>
+                <Plus size={16} style={{ marginRight: 6 }} strokeWidth={2.5} />
+                Log expense
+              </button>
+            </form>
+
+            {recurringTemplates.length > 0 && (
+              <div style={styles.recurringBar}>
+                <button style={styles.recurringToggle} onClick={() => setShowRecurringPanel((v) => !v)}>
+                  <Repeat size={13} style={{ marginRight: 6 }} />
+                  {recurringTemplates.length} recurring expense{recurringTemplates.length === 1 ? "" : "s"}
+                </button>
+                {showRecurringPanel && (
+                  <div style={styles.recurringPanel}>
+                    {recurringTemplates.map((t) => (
+                      <div key={t.id} style={styles.recurringRow}>
+                        <span>
+                          {catLabel(t.category)} · {currencySymbol}
+                          {formatMoney(t.amount)} · day {t.day}
+                        </span>
+                        <button style={styles.recurringRemove} onClick={() => removeRecurringTemplate(t.id)}>
+                          Stop
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div style={styles.filterRow}>
+              <div style={styles.searchBox}>
+                <Search size={14} color={C.textMuted} />
+                <input
+                  style={styles.searchInput}
+                  type="text"
+                  placeholder="Search notes or category"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+              </div>
+              <select style={styles.filterSelect} value={filterCat} onChange={(e) => setFilterCat(e.target.value)}>
+                <option value="all">All</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div style={styles.list}>
+              {!loaded && <div style={styles.empty}>Loading your ledger…</div>}
+              {loaded && filtered.length === 0 && (
+                <div style={styles.empty}>
+                  <Receipt size={22} color={C.light} style={{ marginBottom: 8 }} />
+                  <div>No entries yet. Log your first expense above.</div>
+                </div>
+              )}
+              {filtered.map((x) =>
+                editingId === x.id ? (
+                  <div key={x.id} style={styles.editRow}>
+                    <div style={styles.formRow2}>
+                      <input
+                        style={styles.editAmountInput}
+                        type="number"
+                        value={editDraft.amount}
+                        onChange={(e) => setEditDraft({ ...editDraft, amount: e.target.value })}
+                      />
+                      <select
+                        style={styles.select}
+                        value={editDraft.category}
+                        onChange={(e) => setEditDraft({ ...editDraft, category: e.target.value })}
+                      >
+                        {categories.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div style={styles.formRow2}>
+                      <input
+                        style={styles.dateInput}
+                        type="date"
+                        value={editDraft.date}
+                        onChange={(e) => setEditDraft({ ...editDraft, date: e.target.value })}
+                      />
+                      <input
+                        style={{ ...styles.noteInput, marginBottom: 0 }}
+                        type="text"
+                        placeholder="Note"
+                        value={editDraft.note}
+                        onChange={(e) => setEditDraft({ ...editDraft, note: e.target.value })}
+                      />
+                    </div>
+                    <div style={styles.backupBtnRow}>
+                      <button style={styles.backupCopyBtn} onClick={saveEdit}>
+                        <Check size={14} style={{ marginRight: 4 }} /> Save
+                      </button>
+                      <button style={styles.backupCloseBtn} onClick={cancelEdit}>
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div key={x.id} style={styles.row}>
+                    <div style={styles.rowLeft}>
+                      <div style={styles.rowCat}>
+                        {catLabel(x.category)}
+                        {x.recurringTemplateId && <Repeat size={11} style={{ marginLeft: 6, color: C.textMuted }} />}
+                      </div>
+                      <div style={styles.rowMeta}>
+                        {x.date}
+                        {x.note ? ` · ${x.note}` : ""}
+                      </div>
+                    </div>
+                    <div style={styles.rowRight}>
+                      <span style={styles.rowAmount}>
+                        -{currencySymbol}
+                        {formatMoney(x.amount)}
+                      </span>
+                      <button style={styles.iconBtn} onClick={() => startEdit(x)}>
+                        <Pencil size={14} />
+                      </button>
+                      <button style={styles.iconBtn} onClick={() => removeExpense(x.id)}>
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+          </>
+        )}
+
+        {/* ---------------- RECEIVED TAB ---------------- */}
+        {view === "received" && (
+          <>
+            <form onSubmit={addIncome} style={styles.form}>
+              <div style={styles.formRow}>
+                <span style={styles.currencyMark}>{currencySymbol}</span>
+                <input
+                  style={styles.amountInput}
+                  type="number"
+                  inputMode="decimal"
+                  step="0.01"
+                  min="0"
+                  placeholder="0.00"
+                  value={recAmount}
+                  onChange={(e) => setRecAmount(e.target.value)}
+                />
+              </div>
+              <div style={styles.formRow2}>
+                <select style={styles.select} value={recType} onChange={(e) => setRecType(e.target.value)}>
+                  <option value="gift">Gift</option>
+                  <option value="loan">Loan (to be repaid)</option>
+                </select>
+                <input style={styles.dateInput} type="date" value={recDate} onChange={(e) => setRecDate(e.target.value)} />
+              </div>
+              <input
+                style={styles.noteInput}
+                type="text"
+                placeholder="From (e.g. Mom, Raj)"
+                value={recFrom}
+                onChange={(e) => setRecFrom(e.target.value)}
+              />
+              <button type="submit" style={styles.addButton}>
+                <Plus size={16} style={{ marginRight: 6 }} strokeWidth={2.5} />
+                Log received money
+              </button>
+            </form>
+
+            <div style={styles.statGrid}>
+              <div style={styles.statCard}>
+                <div style={styles.statLabel}>Total gifts</div>
+                <div style={styles.statValue}>
+                  {currencySymbol}
+                  {formatMoney(totalGifts)}
+                </div>
+              </div>
+              <div style={styles.statCard}>
+                <div style={styles.statLabel}>Loaned out</div>
+                <div style={styles.statValue}>
+                  {currencySymbol}
+                  {formatMoney(totalLoansOut)}
+                </div>
+              </div>
+              <div style={{ ...styles.statCard, gridColumn: "1 / span 2" }}>
+                <div style={styles.statLabel}>Still owed to you</div>
+                <div style={{ ...styles.statValue, color: totalLoansOwed > 0 ? C.danger : C.band }}>
+                  {currencySymbol}
+                  {formatMoney(totalLoansOwed)}
+                </div>
+              </div>
+            </div>
+
+            <div style={styles.list}>
+              {income.length === 0 && (
+                <div style={styles.empty}>
+                  <Wallet size={22} color={C.light} style={{ marginBottom: 8 }} />
+                  <div>Nothing logged yet. Add money you've received above.</div>
+                </div>
+              )}
+              {income
+                .slice()
+                .sort((a, b) => (a.date < b.date ? 1 : -1))
+                .map((x) => {
+                  const remaining = Math.max(0, x.amount - (x.repaid || 0));
+                  const paidOff = x.type === "loan" && remaining <= 0;
+                  return (
+                    <div key={x.id} style={styles.row}>
+                      <div style={{ width: "100%" }}>
+                        <div style={styles.rowTopLine}>
+                          <div style={styles.rowLeft}>
+                            <div style={styles.rowCat}>
+                              {x.type === "loan" ? (
+                                <HandCoins size={14} style={{ marginRight: 5, verticalAlign: -2 }} />
+                              ) : (
+                                <Gift size={14} style={{ marginRight: 5, verticalAlign: -2 }} />
+                              )}
+                              {x.from || (x.type === "loan" ? "Loan" : "Gift")}
+                            </div>
+                            <div style={styles.rowMeta}>
+                              {x.date} · {x.type === "loan" ? "Loan" : "Gift"}
+                            </div>
+                          </div>
+                          <div style={styles.rowRight}>
+                            <span style={{ ...styles.rowAmount, color: C.success }}>
+                              +{currencySymbol}
+                              {formatMoney(x.amount)}
+                            </span>
+                            <button style={styles.iconBtn} onClick={() => removeIncome(x.id)}>
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        </div>
+
+                        {x.type === "loan" && (
+                          <div style={styles.loanBlock}>
+                            <div style={styles.barTrack}>
+                              <div
+                                style={{
+                                  ...styles.barFill,
+                                  width: `${Math.min(100, ((x.repaid || 0) / x.amount) * 100)}%`,
+                                  background: paidOff ? C.success : C.mid,
+                                }}
+                              />
+                            </div>
+                            <div style={styles.loanMeta}>
+                              {paidOff ? (
+                                <span style={{ color: C.success, fontWeight: 600 }}>Repaid in full</span>
+                              ) : (
+                                <span>
+                                  {currencySymbol}
+                                  {formatMoney(remaining)} still owed · {currencySymbol}
+                                  {formatMoney(x.repaid || 0)} repaid so far
+                                </span>
+                              )}
+                            </div>
+                            {!paidOff && (
+                              <div style={styles.repayRow}>
+                                <input
+                                  style={styles.repayInput}
+                                  type="number"
+                                  placeholder="Repayment amount"
+                                  value={repayDrafts[x.id] || ""}
+                                  onChange={(e) => setRepayDrafts({ ...repayDrafts, [x.id]: e.target.value })}
+                                />
+                                <button style={styles.repayBtn} onClick={() => addRepayment(x.id)}>
+                                  Log repayment
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+            </div>
+          </>
+        )}
+
+        {/* ---------------- OCCASIONS TAB ---------------- */}
+        {view === "occasions" && (
+          <>
+            <form onSubmit={addOccasion} style={styles.form}>
+              <input
+                style={{ ...styles.noteInput, fontSize: 15, fontWeight: 600 }}
+                type="text"
+                placeholder="Occasion name (e.g. Priya's Wedding)"
+                value={occName}
+                onChange={(e) => setOccName(e.target.value)}
+              />
+              <div style={styles.formRow2}>
+                <div style={styles.occDateWrap}>
+                  <Calendar size={13} color={C.textMuted} style={{ marginRight: 6 }} />
+                  <input
+                    style={styles.occDateInputInline}
+                    type="date"
+                    value={occEventDate}
+                    onChange={(e) => setOccEventDate(e.target.value)}
+                  />
+                </div>
+              </div>
+              <button type="submit" style={styles.addButton}>
+                <PartyPopper size={16} style={{ marginRight: 6 }} strokeWidth={2.5} />
+                Start tracking occasion
+              </button>
+            </form>
+
+            <div style={styles.list}>
+              {occasions.length === 0 && (
+                <div style={styles.empty}>
+                  <PartyPopper size={22} color={C.light} style={{ marginBottom: 8 }} />
+                  <div>No occasions yet. Add a wedding, party, or event above.</div>
+                </div>
+              )}
+
+              {occasions.map((o) => {
+                const t = occasionTotals(o);
+                const draft = getDraft(o.id);
+                const type = entryType[o.id] || "expense";
+                const isOpen = !!openOccasionForm[o.id];
+                const expanded = expandedMetric[o.id];
+                const catBreakdown = occasionCategoryBreakdown(o);
+                const unpaidExpenses = o.expenses.filter((e) => !e.paid);
+                const loansWithPending = o.loans
+                  .map((l) => ({
+                    ...l,
+                    repaid: l.repayments.reduce((s, r) => s + r.amount, 0),
+                  }))
+                  .map((l) => ({ ...l, remaining: Math.max(0, l.amount - l.repaid) }));
+
+                const cards = [
+                  { key: "spent", label: "Total spent", value: t.totalSpent, color: C.band },
+                  {
+                    key: "pending",
+                    label: "Pending to pay",
+                    value: t.pendingToPay,
+                    color: t.pendingToPay > 0 ? C.danger : C.success,
+                  },
+                  { key: "gifts", label: "Gifts received", value: t.giftsTotal, color: C.success },
+                  { key: "loans", label: "Loans taken", value: t.loansTotal, color: C.mid },
+                  {
+                    key: "pendingLoan",
+                    label: "Pending loan",
+                    value: t.pendingLoan,
+                    color: t.pendingLoan > 0 ? C.danger : C.success,
+                  },
+                  { key: "ownPutIn", label: "My money put in", value: t.ownPutIn, color: C.mid },
+                  {
+                    key: "handPortion",
+                    label: "Hand portion needed",
+                    value: t.handPortionRemaining,
+                    color: t.handPortionRemaining > 0 ? C.danger : C.success,
+                  },
+                ];
+
+                return (
+                  <div key={o.id} style={styles.occCard}>
+                    <div style={styles.occHeaderRow}>
+                      <div>
+                        <div style={styles.occName}>{o.name}</div>
+                        {o.eventDate && (
+                          <div style={styles.rowMeta}>
+                            <Calendar size={11} style={{ marginRight: 4, verticalAlign: -1 }} />
+                            Event on {o.eventDate}
+                          </div>
+                        )}
+                      </div>
+                      <button style={styles.iconBtn} onClick={() => removeOccasion(o.id)}>
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+
+                    {/* Top summary band */}
+                    <div style={styles.occTopBand}>
+                      <div style={styles.occTopItem}>
+                        <div style={styles.occTopLabel}>Spent</div>
+                        <div style={styles.occTopValue}>
+                          {currencySymbol}
+                          {formatMoney(t.totalSpent)}
+                        </div>
+                      </div>
+                      <div style={styles.occTopDivider} />
+                      <div style={styles.occTopItem}>
+                        <div style={styles.occTopLabel}>Gifts</div>
+                        <div style={styles.occTopValue}>
+                          {currencySymbol}
+                          {formatMoney(t.giftsTotal)}
+                        </div>
+                      </div>
+                      <div style={styles.occTopDivider} />
+                      <div style={styles.occTopItem}>
+                        <div style={styles.occTopLabel}>Loan</div>
+                        <div style={styles.occTopValue}>
+                          {currencySymbol}
+                          {formatMoney(t.loansTotal)}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Summary cards grid */}
+                    <div style={styles.metricGrid}>
+                      {cards.map((c) => (
+                        <button
+                          key={c.key}
+                          style={{
+                            ...styles.metricCard,
+                            ...(expanded === c.key ? styles.metricCardActive : {}),
+                          }}
+                          onClick={() =>
+                            setExpandedMetric({
+                              ...expandedMetric,
+                              [o.id]: expanded === c.key ? null : c.key,
+                            })
+                          }
+                        >
+                          <div style={styles.metricLabel}>{c.label}</div>
+                          <div style={{ ...styles.metricValue, color: c.color }}>
+                            {currencySymbol}
+                            {formatMoney(c.value)}
+                          </div>
+                          <div style={styles.metricChevron}>
+                            {expanded === c.key ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Breakdown panels */}
+                    {expanded === "spent" && (
+                      <div style={styles.breakdownPanel}>
+                        <div style={styles.breakdownTitle}>By category</div>
+                        {catBreakdown.length === 0 && <div style={styles.breakdownEmpty}>No expenses logged yet.</div>}
+                        {catBreakdown.map((c) => (
+                          <div key={c.catId} style={styles.barRow}>
+                            <div style={styles.barLabelRow}>
+                              <span style={styles.barLabel}>{c.label}</span>
+                              <span style={styles.barValue}>
+                                {currencySymbol}
+                                {formatMoney(c.amount)}
+                              </span>
+                            </div>
+                            <div style={styles.barTrack}>
+                              <div style={{ ...styles.barFill, width: `${c.pct * 100}%` }} />
+                            </div>
+                          </div>
+                        ))}
+                        <div style={styles.breakdownTitle}>All entries</div>
+                        {o.expenses.map((e) => (
+                          <div key={e.id} style={styles.paymentRow}>
+                            <span>
+                              {e.date} · {occCatLabel(e.category)}
+                              {e.note ? ` · ${e.note}` : ""}
+                              {!e.paid && <span style={styles.pendingTag}> · pending</span>}
+                            </span>
+                            <span style={styles.paymentRowRight}>
+                              {currencySymbol}
+                              {formatMoney(e.amount)}
+                              <button style={styles.iconBtnTiny} onClick={() => removeOccExpense(o.id, e.id)}>
+                                <X size={11} />
+                              </button>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {expanded === "pending" && (
+                      <div style={styles.breakdownPanel}>
+                        <div style={styles.breakdownTitle}>Not yet paid</div>
+                        {unpaidExpenses.length === 0 && (
+                          <div style={styles.breakdownEmpty}>Nothing pending — all expenses are paid.</div>
+                        )}
+                        {unpaidExpenses.map((e) => (
+                          <div key={e.id} style={styles.paymentRow}>
+                            <span>
+                              {e.date} · {occCatLabel(e.category)}
+                              {e.note ? ` · ${e.note}` : ""}
+                            </span>
+                            <span style={styles.paymentRowRight}>
+                              {currencySymbol}
+                              {formatMoney(e.amount)}
+                              <button
+                                style={styles.markPaidBtn}
+                                onClick={() => toggleExpensePaid(o.id, e.id)}
+                              >
+                                Mark paid
+                              </button>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {expanded === "gifts" && (
+                      <div style={styles.breakdownPanel}>
+                        <div style={styles.breakdownTitle}>By giver</div>
+                        {o.gifts.length === 0 && <div style={styles.breakdownEmpty}>No gifts logged yet.</div>}
+                        {o.gifts.map((g) => (
+                          <div key={g.id} style={styles.paymentRow}>
+                            <span>
+                              {g.date}
+                              {g.from ? ` · ${g.from}` : ""}
+                            </span>
+                            <span style={styles.paymentRowRight}>
+                              {currencySymbol}
+                              {formatMoney(g.amount)}
+                              <button style={styles.iconBtnTiny} onClick={() => removeOccGift(o.id, g.id)}>
+                                <X size={11} />
+                              </button>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {(expanded === "loans" || expanded === "pendingLoan") && (
+                      <div style={styles.breakdownPanel}>
+                        <div style={styles.breakdownTitle}>
+                          {expanded === "pendingLoan" ? "Loans with balance remaining" : "By lender"}
+                        </div>
+                        {loansWithPending.filter((l) => expanded === "loans" || l.remaining > 0).length === 0 && (
+                          <div style={styles.breakdownEmpty}>Nothing here yet.</div>
+                        )}
+                        {loansWithPending
+                          .filter((l) => expanded === "loans" || l.remaining > 0)
+                          .map((l) => (
+                            <div key={l.id} style={{ marginBottom: 10 }}>
+                              <div style={styles.paymentRow}>
+                                <span>
+                                  {l.date}
+                                  {l.from ? ` · ${l.from}` : ""}
+                                </span>
+                                <span style={styles.paymentRowRight}>
+                                  {currencySymbol}
+                                  {formatMoney(l.amount)}
+                                  <button style={styles.iconBtnTiny} onClick={() => removeOccLoan(o.id, l.id)}>
+                                    <X size={11} />
+                                  </button>
+                                </span>
+                              </div>
+                              {l.remaining > 0 ? (
+                                <div style={styles.repayRow}>
+                                  <span style={styles.loanMeta}>
+                                    {currencySymbol}
+                                    {formatMoney(l.remaining)} remaining
+                                  </span>
+                                  <input
+                                    style={{ ...styles.repayInput, maxWidth: 90 }}
+                                    type="number"
+                                    placeholder="Amount"
+                                    value={occRepayDrafts[l.id] || ""}
+                                    onChange={(e) =>
+                                      setOccRepayDrafts({ ...occRepayDrafts, [l.id]: e.target.value })
+                                    }
+                                  />
+                                  <button style={styles.repayBtn} onClick={() => addOccLoanRepayment(o.id, l.id)}>
+                                    Repay
+                                  </button>
+                                </div>
+                              ) : (
+                                <div style={{ ...styles.loanMeta, color: C.success, fontWeight: 600 }}>
+                                  Repaid in full
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                      </div>
+                    )}
+
+                    {expanded === "ownPutIn" && (
+                      <div style={styles.breakdownPanel}>
+                        <div style={styles.breakdownTitle}>Contributions from your pocket</div>
+                        {o.ownContributions.length === 0 && (
+                          <div style={styles.breakdownEmpty}>Nothing logged yet.</div>
+                        )}
+                        {o.ownContributions.map((c) => (
+                          <div key={c.id} style={styles.paymentRow}>
+                            <span>
+                              {c.date}
+                              {c.note ? ` · ${c.note}` : ""}
+                            </span>
+                            <span style={styles.paymentRowRight}>
+                              {currencySymbol}
+                              {formatMoney(c.amount)}
+                              <button style={styles.iconBtnTiny} onClick={() => removeOccContribution(o.id, c.id)}>
+                                <X size={11} />
+                              </button>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {expanded === "handPortion" && (
+                      <div style={styles.breakdownPanel}>
+                        <div style={styles.breakdownTitle}>How this is worked out</div>
+                        <div style={styles.formulaRow}>
+                          <span>Total spent</span>
+                          <span>
+                            {currencySymbol}
+                            {formatMoney(t.totalSpent)}
+                          </span>
+                        </div>
+                        <div style={styles.formulaRow}>
+                          <span>− Gifts received</span>
+                          <span>
+                            {currencySymbol}
+                            {formatMoney(t.giftsTotal)}
+                          </span>
+                        </div>
+                        <div style={styles.formulaRow}>
+                          <span>− Loans taken</span>
+                          <span>
+                            {currencySymbol}
+                            {formatMoney(t.loansTotal)}
+                          </span>
+                        </div>
+                        <div style={{ ...styles.formulaRow, fontWeight: 600, borderTop: `1px solid ${C.border}`, paddingTop: 6 }}>
+                          <span>= Hand portion (total)</span>
+                          <span>
+                            {currencySymbol}
+                            {formatMoney(t.handPortion)}
+                          </span>
+                        </div>
+                        <div style={styles.formulaRow}>
+                          <span>− Already put in</span>
+                          <span>
+                            {currencySymbol}
+                            {formatMoney(t.ownPutIn)}
+                          </span>
+                        </div>
+                        <div style={{ ...styles.formulaRow, fontWeight: 700, color: C.danger }}>
+                          <span>= Still needed from hand</span>
+                          <span>
+                            {currencySymbol}
+                            {formatMoney(t.handPortionRemaining)}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Add entry */}
+                    <button
+                      style={styles.addEntryToggle}
+                      onClick={() => setOpenOccasionForm({ ...openOccasionForm, [o.id]: !isOpen })}
+                    >
+                      {isOpen ? <X size={13} style={{ marginRight: 6 }} /> : <Plus size={13} style={{ marginRight: 6 }} />}
+                      Add entry
+                    </button>
+
+                    {isOpen && (
+                      <div style={styles.entryForm}>
+                        <div style={styles.typePills}>
+                          {[
+                            { id: "expense", label: "Expense" },
+                            { id: "gift", label: "Gift" },
+                            { id: "loan", label: "Loan" },
+                            { id: "own", label: "My Money" },
+                          ].map((tpe) => (
+                            <button
+                              key={tpe.id}
+                              style={{
+                                ...styles.typePill,
+                                ...(type === tpe.id ? styles.typePillActive : {}),
+                              }}
+                              onClick={() => setEntryType({ ...entryType, [o.id]: tpe.id })}
+                            >
+                              {tpe.label}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div style={styles.formRow2}>
+                          <div style={styles.occTotalWrap}>
+                            <span style={styles.currencyMarkSmall}>{currencySymbol}</span>
+                            <input
+                              style={styles.occTotalInput}
+                              type="number"
+                              placeholder="Amount"
+                              value={draft.amount}
+                              onChange={(e) => setDraft(o.id, { amount: e.target.value })}
+                            />
+                          </div>
+                          <input
+                            style={styles.dateInput}
+                            type="date"
+                            value={draft.date}
+                            onChange={(e) => setDraft(o.id, { date: e.target.value })}
+                          />
+                        </div>
+
+                        {type === "expense" && (
+                          <>
+                            <div style={styles.formRow2}>
+                              <select
+                                style={styles.select}
+                                value={draft.category}
+                                onChange={(e) => setDraft(o.id, { category: e.target.value })}
+                              >
+                                {occCategories.map((c) => (
+                                  <option key={c.id} value={c.id}>
+                                    {c.label}
+                                  </option>
+                                ))}
+                              </select>
+                              <button
+                                type="button"
+                                style={styles.addCatBtn}
+                                onClick={() =>
+                                  setOccAddingCategory({ ...occAddingCategory, [o.id]: !occAddingCategory[o.id] })
+                                }
+                              >
+                                {occAddingCategory[o.id] ? <X size={14} /> : <Plus size={14} />}
+                              </button>
+                            </div>
+                            {occAddingCategory[o.id] && (
+                              <div style={styles.addCatRow}>
+                                <input
+                                  style={styles.addCatInput}
+                                  type="text"
+                                  placeholder="New category name"
+                                  value={occNewCategoryName[o.id] || ""}
+                                  onChange={(e) =>
+                                    setOccNewCategoryName({ ...occNewCategoryName, [o.id]: e.target.value })
+                                  }
+                                />
+                                <button
+                                  type="button"
+                                  style={styles.addCatConfirm}
+                                  onClick={() => addOccCategory(o.id)}
+                                >
+                                  Add
+                                </button>
+                              </div>
+                            )}
+                            <input
+                              style={styles.noteInput}
+                              type="text"
+                              placeholder="Note (optional)"
+                              value={draft.note}
+                              onChange={(e) => setDraft(o.id, { note: e.target.value })}
+                            />
+                            <label style={styles.repeatRow}>
+                              <input
+                                type="checkbox"
+                                checked={draft.paid}
+                                onChange={(e) => setDraft(o.id, { paid: e.target.checked })}
+                              />
+                              <span style={{ marginLeft: 6 }}>Already paid</span>
+                            </label>
+                          </>
+                        )}
+
+                        {(type === "gift" || type === "loan") && (
+                          <input
+                            style={styles.noteInput}
+                            type="text"
+                            placeholder={type === "loan" ? "Lender's name" : "From (e.g. Aunt Meera)"}
+                            value={draft.from}
+                            onChange={(e) => setDraft(o.id, { from: e.target.value })}
+                          />
+                        )}
+
+                        {type === "own" && (
+                          <input
+                            style={styles.noteInput}
+                            type="text"
+                            placeholder="Note (optional)"
+                            value={draft.note}
+                            onChange={(e) => setDraft(o.id, { note: e.target.value })}
+                          />
+                        )}
+
+                        <button style={styles.addButton} onClick={() => submitOccasionEntry(o.id, type)}>
+                          <Plus size={16} style={{ marginRight: 6 }} strokeWidth={2.5} />
+                          Add {type === "own" ? "my money" : type}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
+
+        {/* ---------------- ANALYSE TAB ---------------- */}
+        {view === "analyse" && (
+          <div style={styles.analyse}>
+            <div style={styles.analyseScopeToggle}>
+              <button
+                style={{
+                  ...styles.analyseScopePill,
+                  ...(analyseScope === "ledger" ? styles.analyseScopePillActive : {}),
+                }}
+                onClick={() => setAnalyseScope("ledger")}
+              >
+                Ledger
+              </button>
+              <button
+                style={{
+                  ...styles.analyseScopePill,
+                  ...(analyseScope === "occasions" ? styles.analyseScopePillActive : {}),
+                }}
+                onClick={() => setAnalyseScope("occasions")}
+              >
+                Occasions
+              </button>
+            </div>
+
+            {analyseScope === "ledger" && (
+              <>
+                <div style={styles.analyseHeader}>
+                  <TrendingUp size={16} color={C.band} />
+                  <span style={{ marginLeft: 6 }}>Spend by category</span>
+                </div>
+                {byCategory.length === 0 && (
+                  <div style={styles.empty}>Nothing to analyse yet — log a few expenses first.</div>
+                )}
+                {byCategory.map((c) => (
+                  <div key={c.id} style={styles.barRow}>
+                    <div style={styles.barLabelRow}>
+                      <span style={styles.barLabel}>{c.label}</span>
+                      <span style={styles.barValue}>
+                        {currencySymbol}
+                        {formatMoney(c.amount)}
+                      </span>
+                    </div>
+                    <div style={styles.barTrack}>
+                      <div style={{ ...styles.barFill, width: `${c.pct * 100}%` }} />
+                    </div>
+                  </div>
+                ))}
+
+                {expenses.length > 0 && (
+                  <div style={styles.statGrid}>
+                    <div style={styles.statCard}>
+                      <div style={styles.statLabel}>All-time total</div>
+                      <div style={styles.statValue}>
+                        {currencySymbol}
+                        {formatMoney(total)}
+                      </div>
+                    </div>
+                    <div style={styles.statCard}>
+                      <div style={styles.statLabel}>This month</div>
+                      <div style={styles.statValue}>
+                        {currencySymbol}
+                        {formatMoney(thisMonthTotal)}
+                      </div>
+                    </div>
+                    <div style={styles.statCard}>
+                      <div style={styles.statLabel}>Average entry</div>
+                      <div style={styles.statValue}>
+                        {currencySymbol}
+                        {formatMoney(total / expenses.length)}
+                      </div>
+                    </div>
+                    <div style={styles.statCard}>
+                      <div style={styles.statLabel}>Top category</div>
+                      <div style={styles.statValue}>{byCategory[0]?.label ?? "—"}</div>
+                    </div>
+                  </div>
+                )}
+
+                <div style={styles.analyseHeader}>
+                  <TrendingUp size={16} color={C.band} />
+                  <span style={{ marginLeft: 6 }}>Last 6 months</span>
+                </div>
+                <div style={styles.trendRow}>
+                  {monthlyTrend.map((m) => (
+                    <div key={m.ym} style={styles.trendCol}>
+                      <div style={styles.trendBarTrack}>
+                        <div style={{ ...styles.trendBarFill, height: `${Math.max(4, m.pct * 100)}%` }} />
+                      </div>
+                      <div style={styles.trendLabel}>{m.label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={styles.analyseHeader}>
+                  <Wallet size={16} color={C.band} />
+                  <span style={{ marginLeft: 6 }}>Monthly budgets</span>
+                </div>
+                <div style={styles.budgetForm}>
+                  {categories.map((c) => (
+                    <div key={c.id} style={styles.budgetFormRow}>
+                      <span style={styles.budgetFormLabel}>{c.label}</span>
+                      <input
+                        style={styles.budgetFormInput}
+                        type="number"
+                        placeholder="No limit"
+                        defaultValue={budgets[c.id] || ""}
+                        onBlur={(e) => setBudgetFor(c.id, e.target.value)}
+                      />
+                    </div>
+                  ))}
+                </div>
+                {budgetRows.length > 0 && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 4 }}>
+                    {budgetRows.map((b) => (
+                      <div key={b.catId} style={styles.barRow}>
+                        <div style={styles.barLabelRow}>
+                          <span style={styles.barLabel}>{b.label}</span>
+                          <span style={{ ...styles.barValue, color: b.over ? C.danger : C.textMuted }}>
+                            {currencySymbol}
+                            {formatMoney(b.spent)} / {currencySymbol}
+                            {formatMoney(b.limit)}
+                          </span>
+                        </div>
+                        <div style={styles.barTrack}>
+                          <div
+                            style={{
+                              ...styles.barFill,
+                              width: `${b.pct * 100}%`,
+                              background: b.over ? C.danger : b.pct > 0.85 ? "#D98A3D" : C.mid,
+                            }}
+                          />
+                        </div>
+                        {b.over && (
+                          <div style={styles.budgetWarning}>
+                            Over budget by {currencySymbol}
+                            {formatMoney(b.spent - b.limit)}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+
+            {analyseScope === "occasions" && (
+              <>
+                {occasions.length === 0 && (
+                  <div style={styles.empty}>
+                    <PartyPopper size={22} color={C.light} style={{ marginBottom: 8 }} />
+                    <div>No occasions yet — start one from the Occasions tab.</div>
+                  </div>
+                )}
+
+                {occasions.length > 0 && (
+                  <>
+                    <div style={styles.statGrid}>
+                      <div style={styles.statCard}>
+                        <div style={styles.statLabel}>Total spent</div>
+                        <div style={styles.statValue}>
+                          {currencySymbol}
+                          {formatMoney(occAggTotals.totalSpent)}
+                        </div>
+                      </div>
+                      <div style={styles.statCard}>
+                        <div style={styles.statLabel}>Pending to pay</div>
+                        <div style={{ ...styles.statValue, color: occAggTotals.pendingToPay > 0 ? C.danger : C.success }}>
+                          {currencySymbol}
+                          {formatMoney(occAggTotals.pendingToPay)}
+                        </div>
+                      </div>
+                      <div style={styles.statCard}>
+                        <div style={styles.statLabel}>Gifts received</div>
+                        <div style={{ ...styles.statValue, color: C.success }}>
+                          {currencySymbol}
+                          {formatMoney(occAggTotals.giftsTotal)}
+                        </div>
+                      </div>
+                      <div style={styles.statCard}>
+                        <div style={styles.statLabel}>Loans taken</div>
+                        <div style={styles.statValue}>
+                          {currencySymbol}
+                          {formatMoney(occAggTotals.loansTotal)}
+                        </div>
+                      </div>
+                      <div style={styles.statCard}>
+                        <div style={styles.statLabel}>Pending loan</div>
+                        <div style={{ ...styles.statValue, color: occAggTotals.pendingLoan > 0 ? C.danger : C.success }}>
+                          {currencySymbol}
+                          {formatMoney(occAggTotals.pendingLoan)}
+                        </div>
+                      </div>
+                      <div style={styles.statCard}>
+                        <div style={styles.statLabel}>Hand portion needed</div>
+                        <div
+                          style={{
+                            ...styles.statValue,
+                            color: occAggTotals.handPortionRemaining > 0 ? C.danger : C.success,
+                          }}
+                        >
+                          {currencySymbol}
+                          {formatMoney(occAggTotals.handPortionRemaining)}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style={styles.analyseHeader}>
+                      <TrendingUp size={16} color={C.band} />
+                      <span style={{ marginLeft: 6 }}>Spend by category (all occasions)</span>
+                    </div>
+                    {occAggByCategory.length === 0 && (
+                      <div style={styles.empty}>No expenses logged in any occasion yet.</div>
+                    )}
+                    {occAggByCategory.map((c) => (
+                      <div key={c.catId} style={styles.barRow}>
+                        <div style={styles.barLabelRow}>
+                          <span style={styles.barLabel}>{c.label}</span>
+                          <span style={styles.barValue}>
+                            {currencySymbol}
+                            {formatMoney(c.amount)}
+                          </span>
+                        </div>
+                        <div style={styles.barTrack}>
+                          <div style={{ ...styles.barFill, width: `${c.pct * 100}%` }} />
+                        </div>
+                      </div>
+                    ))}
+
+                    <div style={styles.analyseHeader}>
+                      <PartyPopper size={16} color={C.band} />
+                      <span style={{ marginLeft: 6 }}>Spend by occasion</span>
+                    </div>
+                    {occAggByOccasion.map((o) => (
+                      <div key={o.name} style={styles.barRow}>
+                        <div style={styles.barLabelRow}>
+                          <span style={styles.barLabel}>{o.name}</span>
+                          <span style={styles.barValue}>
+                            {currencySymbol}
+                            {formatMoney(o.amount)}
+                          </span>
+                        </div>
+                        <div style={styles.barTrack}>
+                          <div style={{ ...styles.barFill, width: `${o.pct * 100}%`, background: C.band }} />
+                        </div>
+                      </div>
+                    ))}
+
+                    <div style={styles.analyseHeader}>
+                      <TrendingUp size={16} color={C.band} />
+                      <span style={{ marginLeft: 6 }}>Last 6 months</span>
+                    </div>
+                    <div style={styles.trendRow}>
+                      {occAggMonthlyTrend.map((m) => (
+                        <div key={m.ym} style={styles.trendCol}>
+                          <div style={styles.trendBarTrack}>
+                            <div style={{ ...styles.trendBarFill, height: `${Math.max(4, m.pct * 100)}%` }} />
+                          </div>
+                          <div style={styles.trendLabel}>{m.label}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const fontImport = `
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+`;
+
+const styles = {
+  page: {
+    minHeight: "100vh",
+    background: C.page,
+    fontFamily: "'Inter', sans-serif",
+    color: "#1A2340",
+    maxWidth: 480,
+    margin: "0 auto",
+    paddingBottom: 40,
+  },
+  receipt: {
+    background: C.band,
+    color: "#FFFFFF",
+    position: "relative",
+    paddingBottom: 18,
+  },
+  receiptInner: {
+    padding: "28px 24px 20px",
+    textAlign: "center",
+  },
+  receiptTopRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  currencySelect: {
+    background: C.darkest,
+    color: "#FFFFFF",
+    border: "1px solid rgba(255,255,255,0.25)",
+    borderRadius: 5,
+    fontFamily: "'Inter', sans-serif",
+    fontWeight: 600,
+    fontSize: 11,
+    padding: "3px 6px",
+  },
+  receiptEyebrow: {
+    fontFamily: "'Inter', sans-serif",
+    fontWeight: 600,
+    fontSize: 11,
+    letterSpacing: "0.1em",
+    color: "rgba(255,255,255,0.75)",
+  },
+  receiptTotal: {
+    fontFamily: "'Inter', sans-serif",
+    fontVariantNumeric: "tabular-nums",
+    fontSize: 42,
+    fontWeight: 700,
+    letterSpacing: "-0.02em",
+  },
+  receiptSub: {
+    fontFamily: "'Inter', sans-serif",
+    fontVariantNumeric: "tabular-nums",
+    fontSize: 12,
+    color: "rgba(255,255,255,0.8)",
+    marginTop: 8,
+  },
+  homeScopeToggle: {
+    display: "flex",
+    justifyContent: "center",
+    gap: 6,
+    marginTop: 14,
+  },
+  homeScopePill: {
+    padding: "5px 16px",
+    borderRadius: 20,
+    border: "1px solid rgba(255,255,255,0.35)",
+    background: "transparent",
+    color: "rgba(255,255,255,0.85)",
+    fontSize: 12,
+    fontWeight: 600,
+    fontFamily: "'Inter', sans-serif",
+    cursor: "pointer",
+  },
+  homeScopePillActive: {
+    background: "#FFFFFF",
+    color: C.band,
+    border: "1px solid #FFFFFF",
+  },
+  body: {
+    padding: "20px 16px",
+  },
+  tabsRow: {
+    display: "flex",
+    alignItems: "center",
+    gap: 10,
+    marginBottom: 10,
+    borderBottom: `1px solid ${C.border}`,
+  },
+  homeBtn: {
+    width: 32,
+    height: 32,
+    flexShrink: 0,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: C.card,
+    color: C.band,
+    cursor: "pointer",
+    marginBottom: 8,
+  },
+  tabs: {
+    display: "flex",
+    gap: 2,
+    flex: 1,
+  },
+  tab: {
+    flex: 1,
+    padding: "10px 0",
+    background: "none",
+    border: "none",
+    fontFamily: "'Inter', sans-serif",
+    fontSize: 12,
+    fontWeight: 500,
+    color: C.textMuted,
+    cursor: "pointer",
+    borderBottom: "2px solid transparent",
+  },
+  tabActive: {
+    color: C.band,
+    borderBottom: `2px solid ${C.band}`,
+    fontWeight: 700,
+  },
+  errorBanner: {
+    background: "#FDECEA",
+    color: C.danger,
+    fontSize: 12,
+    padding: "8px 12px",
+    borderRadius: 4,
+    marginBottom: 12,
+  },
+  utilityRow: {
+    display: "flex",
+    gap: 8,
+    marginBottom: 12,
+  },
+  excelToggle: {
+    display: "flex",
+    alignItems: "center",
+    padding: "6px 12px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: C.card,
+    color: C.success,
+    fontSize: 12,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  backupToggle: {
+    padding: "6px 12px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: C.card,
+    color: C.band,
+    fontSize: 12,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  backupPanel: {
+    background: C.card,
+    border: `1px solid ${C.border}`,
+    borderRadius: 8,
+    padding: 14,
+    marginBottom: 16,
+  },
+  backupTitle: {
+    fontSize: 12,
+    fontWeight: 600,
+    marginBottom: 8,
+  },
+  backupTextarea: {
+    width: "100%",
+    height: 90,
+    padding: 10,
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: "#fff",
+    fontFamily: "'Inter', sans-serif",
+    fontSize: 11,
+    boxSizing: "border-box",
+    resize: "vertical",
+    marginBottom: 8,
+  },
+  backupCopyBtn: {
+    padding: "8px 14px",
+    borderRadius: 6,
+    border: "none",
+    background: C.band,
+    color: "#fff",
+    fontSize: 13,
+    fontWeight: 600,
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  backupDivider: {
+    height: 1,
+    background: C.border,
+    margin: "16px 0",
+  },
+  backupBtnRow: {
+    display: "flex",
+    gap: 8,
+  },
+  backupRestoreBtn: {
+    flex: 1,
+    padding: "8px 14px",
+    borderRadius: 6,
+    border: "none",
+    background: C.danger,
+    color: "#fff",
+    fontSize: 13,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  backupCloseBtn: {
+    padding: "8px 14px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: "#fff",
+    fontSize: 13,
+    cursor: "pointer",
+  },
+  form: {
+    background: C.card,
+    border: `1px solid ${C.border}`,
+    borderRadius: 8,
+    padding: 16,
+    marginBottom: 16,
+  },
+  formRow: {
+    display: "flex",
+    alignItems: "center",
+    borderBottom: `1px solid ${C.border}`,
+    paddingBottom: 10,
+    marginBottom: 12,
+  },
+  currencyMark: {
+    fontFamily: "'Inter', sans-serif",
+    fontWeight: 600,
+    fontSize: 26,
+    color: C.textMuted,
+    marginRight: 6,
+  },
+  amountInput: {
+    flex: 1,
+    border: "none",
+    background: "transparent",
+    fontFamily: "'Inter', sans-serif",
+    fontVariantNumeric: "tabular-nums",
+    fontSize: 26,
+    fontWeight: 600,
+    outline: "none",
+    color: "#1A2340",
+  },
+  formRow2: {
+    display: "flex",
+    gap: 8,
+    marginBottom: 10,
+  },
+  select: {
+    flex: 1,
+    padding: "8px 10px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: "#fff",
+    fontSize: 13,
+    fontFamily: "'Inter', sans-serif",
+    color: "#1A2340",
+  },
+  dateInput: {
+    padding: "8px 10px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: "#fff",
+    fontSize: 13,
+    fontFamily: "'Inter', sans-serif",
+    color: "#1A2340",
+  },
+  occDateWrap: {
+    flex: 1,
+    display: "flex",
+    alignItems: "center",
+    padding: "0 10px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: "#fff",
+  },
+  occDateInputInline: {
+    flex: 1,
+    border: "none",
+    outline: "none",
+    padding: "8px 0",
+    fontSize: 13,
+    fontFamily: "'Inter', sans-serif",
+    background: "transparent",
+  },
+  addCatBtn: {
+    width: 34,
+    flexShrink: 0,
+    border: `1px solid ${C.border}`,
+    borderRadius: 6,
+    background: "#fff",
+    color: C.band,
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  addCatRow: {
+    display: "flex",
+    gap: 8,
+    marginBottom: 12,
+  },
+  addCatInput: {
+    flex: 1,
+    padding: "8px 10px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: "#fff",
+    fontSize: 13,
+    fontFamily: "'Inter', sans-serif",
+  },
+  addCatConfirm: {
+    padding: "0 14px",
+    borderRadius: 6,
+    border: "none",
+    background: C.band,
+    color: "#fff",
+    fontSize: 13,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  noteInput: {
+    width: "100%",
+    padding: "9px 10px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: "#fff",
+    fontSize: 13,
+    marginBottom: 12,
+    boxSizing: "border-box",
+    fontFamily: "'Inter', sans-serif",
+  },
+  repeatRow: {
+    display: "flex",
+    alignItems: "center",
+    fontSize: 12,
+    color: C.textMuted,
+    marginBottom: 12,
+    cursor: "pointer",
+  },
+  addButton: {
+    width: "100%",
+    padding: "12px 0",
+    background: C.band,
+    color: "#fff",
+    border: "none",
+    borderRadius: 6,
+    fontSize: 14,
+    fontWeight: 600,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "pointer",
+  },
+  recurringBar: { marginBottom: 12 },
+  recurringToggle: {
+    display: "flex",
+    alignItems: "center",
+    padding: "6px 10px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: C.card,
+    color: C.band,
+    fontSize: 12,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  recurringPanel: {
+    marginTop: 8,
+    border: `1px solid ${C.border}`,
+    borderRadius: 8,
+    padding: 10,
+    background: "#fff",
+  },
+  recurringRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    fontSize: 12,
+    padding: "6px 0",
+    borderBottom: `1px dashed ${C.borderSoft}`,
+  },
+  recurringRemove: {
+    border: "none",
+    background: "none",
+    color: C.danger,
+    fontSize: 12,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  filterRow: { display: "flex", gap: 8, marginBottom: 12 },
+  searchBox: {
+    flex: 1,
+    display: "flex",
+    alignItems: "center",
+    gap: 6,
+    padding: "8px 10px",
+    background: C.card,
+    border: `1px solid ${C.border}`,
+    borderRadius: 6,
+  },
+  searchInput: {
+    border: "none",
+    background: "transparent",
+    outline: "none",
+    fontSize: 13,
+    flex: 1,
+    fontFamily: "'Inter', sans-serif",
+    color: "#1A2340",
+  },
+  filterSelect: {
+    padding: "8px 10px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: C.card,
+    fontSize: 13,
+  },
+  list: { display: "flex", flexDirection: "column" },
+  empty: {
+    textAlign: "center",
+    color: C.textMuted,
+    fontSize: 13,
+    padding: "36px 12px",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+  },
+  row: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "12px 4px",
+    borderBottom: `1px dashed ${C.border}`,
+  },
+  rowTopLine: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    width: "100%",
+  },
+  rowLeft: { display: "flex", flexDirection: "column" },
+  rowCat: { fontSize: 14, fontWeight: 600 },
+  rowMeta: { fontSize: 12, color: C.textMuted, marginTop: 2 },
+  rowRight: { display: "flex", alignItems: "center", gap: 8 },
+  rowAmount: {
+    fontFamily: "'Inter', sans-serif",
+    fontVariantNumeric: "tabular-nums",
+    fontSize: 14,
+    color: C.danger,
+    fontWeight: 700,
+  },
+  iconBtn: { border: "none", background: "none", color: C.light, cursor: "pointer", padding: 4 },
+  iconBtnTiny: {
+    border: "none",
+    background: "none",
+    color: C.light,
+    cursor: "pointer",
+    padding: 2,
+    marginLeft: 6,
+    display: "inline-flex",
+    verticalAlign: -1,
+  },
+  markPaidBtn: {
+    marginLeft: 8,
+    padding: "4px 8px",
+    borderRadius: 5,
+    border: "none",
+    background: C.success,
+    color: "#fff",
+    fontSize: 11,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  editRow: {
+    background: "#fff",
+    border: `1px solid ${C.border}`,
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 4,
+  },
+  editAmountInput: {
+    width: 90,
+    padding: "8px 10px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    fontFamily: "'Inter', sans-serif",
+    fontSize: 14,
+  },
+  loanBlock: { marginTop: 8, width: "100%" },
+  loanMeta: { fontSize: 11, color: C.textMuted, marginTop: 4 },
+  repayRow: { display: "flex", gap: 8, marginTop: 8, alignItems: "center" },
+  repayInput: {
+    flex: 1,
+    padding: "7px 10px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    fontSize: 12,
+    fontFamily: "'Inter', sans-serif",
+  },
+  repayBtn: {
+    padding: "0 12px",
+    borderRadius: 6,
+    border: "none",
+    background: C.band,
+    color: "#fff",
+    fontSize: 12,
+    fontWeight: 600,
+    cursor: "pointer",
+    height: 32,
+  },
+  analyse: { display: "flex", flexDirection: "column", gap: 14 },
+  analyseScopeToggle: {
+    display: "flex",
+    gap: 8,
+    marginBottom: 4,
+  },
+  analyseScopePill: {
+    flex: 1,
+    padding: "8px 0",
+    borderRadius: 8,
+    border: `1px solid ${C.border}`,
+    background: C.card,
+    color: C.textMuted,
+    fontSize: 13,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  analyseScopePillActive: {
+    background: C.band,
+    color: "#fff",
+    border: `1px solid ${C.band}`,
+  },
+  analyseHeader: {
+    display: "flex",
+    alignItems: "center",
+    fontSize: 13,
+    fontWeight: 700,
+    marginTop: 6,
+    marginBottom: 4,
+  },
+  barRow: { display: "flex", flexDirection: "column", gap: 4 },
+  barLabelRow: { display: "flex", justifyContent: "space-between", fontSize: 13 },
+  barLabel: { fontWeight: 500 },
+  barValue: {
+    fontFamily: "'Inter', sans-serif",
+    fontVariantNumeric: "tabular-nums",
+    color: C.textMuted,
+    fontSize: 12,
+  },
+  barTrack: { height: 8, background: C.borderSoft, borderRadius: 4, overflow: "hidden" },
+  barFill: { height: "100%", background: C.mid, borderRadius: 4 },
+  budgetWarning: { fontSize: 11, color: C.danger, fontWeight: 600 },
+  budgetForm: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 8,
+    background: C.card,
+    border: `1px solid ${C.border}`,
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 4,
+  },
+  budgetFormRow: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 },
+  budgetFormLabel: { fontSize: 13, flex: 1 },
+  budgetFormInput: {
+    width: 100,
+    padding: "6px 8px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    fontSize: 12,
+    fontFamily: "'Inter', sans-serif",
+  },
+  trendRow: { display: "flex", alignItems: "flex-end", gap: 8, height: 110, padding: "0 4px" },
+  trendCol: {
+    flex: 1,
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    height: "100%",
+    justifyContent: "flex-end",
+  },
+  trendBarTrack: { width: "100%", height: 84, display: "flex", alignItems: "flex-end" },
+  trendBarFill: { width: "100%", background: C.mid, borderRadius: "4px 4px 0 0" },
+  trendLabel: {
+    fontSize: 10,
+    color: C.textMuted,
+    marginTop: 6,
+    fontFamily: "'Inter', sans-serif",
+  },
+  statGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 10, marginBottom: 4 },
+  statCard: {
+    background: C.card,
+    border: `1px solid ${C.border}`,
+    borderRadius: 8,
+    padding: 12,
+  },
+  statLabel: { fontSize: 11, color: C.textMuted, marginBottom: 4 },
+  statValue: {
+    fontFamily: "'Inter', sans-serif",
+    fontVariantNumeric: "tabular-nums",
+    fontSize: 16,
+    fontWeight: 700,
+    color: "#1A2340",
+  },
+  occTotalWrap: {
+    flex: 1,
+    display: "flex",
+    alignItems: "center",
+    padding: "0 10px",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: "#fff",
+  },
+  currencyMarkSmall: {
+    fontFamily: "'Inter', sans-serif",
+    fontWeight: 600,
+    fontSize: 13,
+    color: C.textMuted,
+    marginRight: 4,
+  },
+  occTotalInput: {
+    flex: 1,
+    border: "none",
+    outline: "none",
+    padding: "8px 0",
+    fontSize: 13,
+    fontFamily: "'Inter', sans-serif",
+    color: "#1A2340",
+    background: "transparent",
+  },
+  occCard: {
+    background: "#fff",
+    border: `1px solid ${C.border}`,
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 14,
+  },
+  occHeaderRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    marginBottom: 12,
+  },
+  occName: { fontSize: 16, fontWeight: 700 },
+  occTopBand: {
+    display: "flex",
+    alignItems: "center",
+    background: C.band,
+    borderRadius: 8,
+    padding: "10px 4px",
+    marginBottom: 12,
+  },
+  occTopItem: {
+    flex: 1,
+    textAlign: "center",
+  },
+  occTopLabel: {
+    fontSize: 10.5,
+    color: "rgba(255,255,255,0.75)",
+    fontWeight: 500,
+    marginBottom: 3,
+  },
+  occTopValue: {
+    fontSize: 15,
+    fontWeight: 700,
+    color: "#FFFFFF",
+    fontVariantNumeric: "tabular-nums",
+  },
+  occTopDivider: {
+    width: 1,
+    height: 26,
+    background: "rgba(255,255,255,0.25)",
+  },
+  metricGrid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: 8,
+    marginBottom: 4,
+  },
+  metricCard: {
+    textAlign: "left",
+    border: `1px solid ${C.border}`,
+    background: C.page,
+    borderRadius: 8,
+    padding: "10px 10px 8px",
+    cursor: "pointer",
+    position: "relative",
+  },
+  metricCardActive: {
+    border: `1px solid ${C.band}`,
+    background: "#EEF3FE",
+  },
+  metricLabel: { fontSize: 10.5, color: C.textMuted, marginBottom: 4, fontWeight: 500 },
+  metricValue: {
+    fontFamily: "'Inter', sans-serif",
+    fontVariantNumeric: "tabular-nums",
+    fontSize: 15,
+    fontWeight: 700,
+  },
+  metricChevron: {
+    position: "absolute",
+    top: 8,
+    right: 8,
+    color: C.textMuted,
+  },
+  breakdownPanel: {
+    background: C.page,
+    border: `1px solid ${C.border}`,
+    borderRadius: 8,
+    padding: 12,
+    marginTop: 4,
+    marginBottom: 10,
+  },
+  breakdownTitle: { fontSize: 11.5, fontWeight: 700, color: C.textMuted, margin: "6px 0" },
+  breakdownEmpty: { fontSize: 12, color: C.textMuted, padding: "6px 0" },
+  paymentHistory: { marginTop: 10, display: "flex", flexDirection: "column" },
+  paymentRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    fontSize: 12,
+    color: C.textMuted,
+    padding: "6px 0",
+    borderBottom: `1px dashed ${C.borderSoft}`,
+  },
+  paymentRowRight: {
+    fontFamily: "'Inter', sans-serif",
+    fontVariantNumeric: "tabular-nums",
+    color: "#1A2340",
+    display: "flex",
+    alignItems: "center",
+    fontWeight: 600,
+  },
+  pendingTag: { color: C.danger, fontWeight: 600 },
+  formulaRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    fontSize: 13,
+    padding: "4px 0",
+  },
+  addEntryToggle: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "100%",
+    padding: "8px 0",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: "#fff",
+    color: C.band,
+    fontSize: 12,
+    fontWeight: 600,
+    cursor: "pointer",
+    marginTop: 4,
+  },
+  entryForm: {
+    marginTop: 10,
+    padding: 12,
+    background: C.page,
+    border: `1px solid ${C.border}`,
+    borderRadius: 8,
+  },
+  typePills: { display: "flex", gap: 6, marginBottom: 10 },
+  typePill: {
+    flex: 1,
+    padding: "6px 0",
+    borderRadius: 6,
+    border: `1px solid ${C.border}`,
+    background: "#fff",
+    color: C.textMuted,
+    fontSize: 11,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  typePillActive: {
+    background: C.band,
+    color: "#fff",
+    border: `1px solid ${C.band}`,
+  },
+};
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<ExpenseLedger />);
+</script>
+</body>
+</html>
